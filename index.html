@@ -2,25 +2,33 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>魔法のクリスマスプレゼント猫</title>
 <style>
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
   body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    height: 100vh;
+    justify-content: space-between;
+    min-height: 100dvh;
     margin: 0;
+    padding: 18px 14px 22px;
     background: radial-gradient(circle at center, #1e2a4a 0%, #0d1323 100%);
     color: white;
-    font-family: sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
     overflow: hidden;
   }
 
+  /* 猫とメッセージを表示するメインエリア（スマホ画面に合わせて大きく伸縮） */
   .stage {
     position: relative;
-    width: 350px;
-    height: 460px;
+    width: min(92vw, 440px);
+    height: min(64dvh, 560px);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -31,51 +39,49 @@
     position: absolute;
     text-align: center;
     width: 100%;
-    padding: 0 10px;
-    box-sizing: border-box;
+    padding: 0 12px;
     z-index: 1;
     transition: opacity 0.4s ease, transform 0.4s ease;
     pointer-events: none;
   }
 
   .center-message .title {
-    font-size: 32px;
+    font-size: clamp(28px, 8vw, 40px);
     font-weight: bold;
     color: #ffd700;
-    text-shadow: 0 0 15px rgba(255, 215, 0, 0.7), 0 2px 4px rgba(0, 0, 0, 0.8);
-    margin-bottom: 14px;
+    text-shadow: 0 0 18px rgba(255, 215, 0, 0.75), 0 3px 6px rgba(0, 0, 0, 0.85);
+    margin-bottom: 16px;
     letter-spacing: 1px;
   }
 
   .center-message .sub {
-    font-size: 18px;
+    font-size: clamp(17px, 4.8vw, 22px);
     font-weight: bold;
-    line-height: 1.7;
+    line-height: 1.75;
     color: #ffffff;
-    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
   }
 
-  /* 猫が登場している間はメッセージを隠す */
   .center-message.hidden {
     opacity: 0;
-    transform: scale(0.9);
+    transform: scale(0.92);
   }
 
-  /* 猫の画像（初期状態はプレゼント箱の位置に小さく隠れている） */
+  /* 猫の画像（大きく表示） */
   #genie-cat {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    border-radius: 15px;
+    border-radius: 20px;
     box-shadow: 0 0 35px rgba(255, 215, 0, 0.7);
-    transform: scale(0) rotate(-720deg) translateY(240px);
+    transform: scale(0) rotate(-720deg) translateY(200px);
     opacity: 0;
     transition: transform 1.2s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.8s ease-out;
     z-index: 2;
   }
 
   #genie-cat.appear {
-    transform: scale(1) rotate(0deg) translateY(-20px);
+    transform: scale(1) rotate(0deg) translateY(0);
     opacity: 1;
   }
 
@@ -91,7 +97,7 @@
 
   @keyframes smokeEffect {
     0% {
-      transform: translate(0, 120px) scale(0.2);
+      transform: translate(0, 100px) scale(0.2);
       opacity: 1;
     }
     100% {
@@ -100,20 +106,19 @@
     }
   }
 
-  /* プレゼント箱全体のコンテナ */
+  /* プレゼント箱全体のコンテナ（タップしやすく少し大きめ） */
   .gift-container {
     position: relative;
-    margin-top: 10px;
     cursor: pointer;
     display: flex;
     flex-direction: column;
     align-items: center;
     user-select: none;
     z-index: 5;
+    padding-top: 12px;
   }
 
-  /* 箱が揺れるアニメーション（ホバー時） */
-  .gift-container:hover .gift-box-wrapper {
+  .gift-container:active .gift-box-wrapper {
     animation: wobble 0.6s ease-in-out infinite;
   }
 
@@ -125,91 +130,84 @@
 
   .gift-box-wrapper {
     position: relative;
-    width: 110px;
-    height: 95px;
+    width: 126px;
+    height: 106px;
   }
 
-  /* プレゼントの蓋 */
   .gift-lid {
     position: absolute;
     top: 0;
-    left: -5px;
-    width: 120px;
-    height: 26px;
+    left: -6px;
+    width: 138px;
+    height: 28px;
     background: linear-gradient(135deg, #e63946, #b51724);
-    border-radius: 4px;
+    border-radius: 5px;
     box-shadow: 0 4px 8px rgba(0,0,0,0.4);
     z-index: 2;
     transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s;
   }
 
-  /* 蓋の縦リボン */
   .gift-lid::before {
     content: '';
     position: absolute;
     left: 50%;
     transform: translateX(-50%);
-    width: 22px;
+    width: 24px;
     height: 100%;
     background: linear-gradient(90deg, #ffd700, #ffea70, #ffd700);
   }
 
-  /* 蝶結びのリボン（左・右） */
   .ribbon-bow-left, .ribbon-bow-right {
     position: absolute;
-    top: -18px;
-    width: 28px;
-    height: 20px;
+    top: -20px;
+    width: 32px;
+    height: 22px;
     border: 5px solid #ffd700;
     border-radius: 50% 50% 0 50%;
     background: rgba(255, 215, 0, 0.2);
   }
   .ribbon-bow-left {
-    left: 28px;
+    left: 32px;
     transform: rotate(-20deg);
   }
   .ribbon-bow-right {
-    right: 28px;
+    right: 32px;
     border-radius: 50% 50% 50% 0;
     transform: rotate(20deg);
   }
 
-  /* 箱が開いたときの蓋の動き */
   .gift-container.opened .gift-lid {
-    transform: translateY(-45px) rotate(-25deg);
+    transform: translateY(-48px) rotate(-25deg);
     opacity: 0.3;
   }
 
-  /* プレゼントの本体 */
   .gift-body {
     position: absolute;
     bottom: 0;
     left: 0;
-    width: 110px;
-    height: 72px;
+    width: 126px;
+    height: 80px;
     background: linear-gradient(135deg, #d62828, #9b111e);
-    border-radius: 0 0 6px 6px;
+    border-radius: 0 0 7px 7px;
     box-shadow: 0 8px 20px rgba(0,0,0,0.5);
   }
 
-  /* 本体の縦リボン */
   .gift-body::before {
     content: '';
     position: absolute;
     left: 50%;
     transform: translateX(-50%);
-    width: 22px;
+    width: 24px;
     height: 100%;
     background: linear-gradient(90deg, #ffd700, #ffea70, #ffd700);
   }
 
-  /* 案内テキスト */
   .hint-text {
     margin-top: 12px;
-    font-size: 14px;
+    font-size: 16px;
     font-weight: bold;
     color: #ffd700;
-    letter-spacing: 1px;
+    letter-spacing: 0.5px;
     text-shadow: 0 2px 4px rgba(0,0,0,0.8);
   }
 </style>
@@ -217,16 +215,14 @@
 <body>
 
   <div class="stage" id="stage">
-    <!-- 中央のメッセージ -->
     <div class="center-message" id="center-message">
       <div class="title">Merry Christmas!!</div>
-      <div class="sub">プレゼントだよ。<br>箱をクリックしてみてね!</div>
+      <div class="sub">楽しいクリスマスをすごしてね。<br>箱をクリックしてみてね!</div>
     </div>
 
-    <img id="genie-cat" src="cat1.jpeg" alt="王様猫">
+    <img id="genie-cat" src="cat1.jpeg" alt="トナカイ猫">
   </div>
 
-  <!-- クリックするプレゼント箱 -->
   <div class="gift-container" id="gift-box">
     <div class="gift-box-wrapper">
       <div class="gift-lid">
@@ -235,7 +231,7 @@
       </div>
       <div class="gift-body"></div>
     </div>
-    <div class="hint-text" id="hint-text">プレゼントをクリック！</div>
+    <div class="hint-text" id="hint-text">プレゼントをタップ！</div>
   </div>
 
   <script>
@@ -246,7 +242,6 @@
     const stage = document.getElementById('stage');
     let isAppeared = false;
 
-    // 3パターンの画像ファイル名
     const catImages = [
       'cat1.jpeg',
       'cat2.jpeg',
@@ -255,25 +250,19 @@
 
     giftBox.addEventListener('click', () => {
       if (!isAppeared) {
-        // ランダムに猫画像を選択
         const randomIndex = Math.floor(Math.random() * catImages.length);
         cat.src = catImages[randomIndex];
 
-        // 中央のメッセージを隠す
         centerMessage.classList.add('hidden');
-        // プレゼント箱の蓋を開ける
         giftBox.classList.add('opened');
-        // 魔法の煙を発生
         createMagicSmoke();
-        // 猫を登場させる
         cat.classList.add('appear');
-        hintText.textContent = '箱を閉じる（もう一度クリック）';
+        hintText.textContent = '箱を閉じる（もう一度タップ）';
       } else {
-        // 猫を戻し、蓋を閉め、メッセージを再表示
         cat.classList.remove('appear');
         giftBox.classList.remove('opened');
         centerMessage.classList.remove('hidden');
-        hintText.textContent = 'プレゼントをクリック！';
+        hintText.textContent = 'プレゼントをタップ！';
       }
       isAppeared = !isAppeared;
     });
